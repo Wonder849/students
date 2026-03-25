@@ -6,6 +6,7 @@
 body {
   margin: 0;
   background: #f2f2f2;
+  overflow: hidden;
 }
 
 /* ─── HEADER ─────────────────────────────────────────────────────────────── */
@@ -154,7 +155,7 @@ button {
   color: white;
 }
 
-/* ─── STATUS DOT ─────────────────────────────────────────────────────────── */
+/*  STATUS DOT */
 
 .status-dot {
   width: 10px;
