@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="./styles/style.css">
+    <title>Dashboard — CMS</title>
+</head>
+<body>
+
+    <header>
+        <button class="burger" id="burgerBtn">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+        <h2>CMS</h2>
+        <div class="header-right">
+
+            <div class="notify">
+                <div class="bell">
+                    <i class="fa-solid fa-bell"></i>
+                    <span class="dot"></span>
+                </div>
+                <div class="notify-panel">
+                    <div class="notify-item">
+                        <div class="notify-item-left">
+                            <div class="avatar"><i class="fa-solid fa-user"></i></div>
+                            <span class="notify-name">Admin</span>
+                        </div>
+                        <div class="notify-msg-skeleton"></div>
+                    </div>
+                    <div class="notify-item">
+                        <div class="notify-item-left">
+                            <div class="avatar"><i class="fa-solid fa-user"></i></div>
+                            <span class="notify-name">John K.</span>
+                        </div>
+                        <div class="notify-msg-skeleton"></div>
+                    </div>
+                    <div class="notify-item">
+                        <div class="notify-item-left">
+                            <div class="avatar"><i class="fa-solid fa-user"></i></div>
+                            <span class="notify-name">Ann S.</span>
+                        </div>
+                        <div class="notify-msg-skeleton"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="profile">
+                <div class="profile-btn">
+                    <i class="fa-solid fa-user"></i>
+                    <span>James Bond</span>
+                </div>
+                <div class="profile-menu">
+                    <p>Profile</p>
+                    <p>Log out</p>
+                </div>
+            </div>
+
+        </div>
+    </header>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="layout">
+        <aside class="sidebar">
+            <nav>
+                <a href="./dashboard.html" class="active">Dashboard</a>
+                <a href="./index.html">Students</a>
+                <a href="./tasks.html">Tasks</a>
+            </nav>
+        </aside>
+
+        <div class="content">
+            <main>
+                <div class="top-bar">
+                    <h1>Dashboard</h1>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        const burger  = document.getElementById("burgerBtn");
+        const sidebar = document.querySelector(".sidebar");
+        const overlay = document.getElementById("sidebarOverlay");
+
+        burger.onclick  = () => { sidebar.classList.add("open");    overlay.classList.add("open"); };
+        overlay.onclick = () => { sidebar.classList.remove("open"); overlay.classList.remove("open"); };
+
+        document.querySelectorAll(".sidebar a").forEach(link => {
+            link.addEventListener("click", () => {
+                sidebar.classList.remove("open");
+                overlay.classList.remove("open");
+            });
+        });
+    </script>
+
+</body>
+</html>

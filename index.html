@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#777777">
+    <link rel="apple-touch-icon" href="./icons/icon-192.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="./styles/style.css">
+    <title>Student CMS</title>
+</head>
+<body>
+
+    <header>
+        <button class="burger" id="burgerBtn">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+        <h2>CMS</h2>
+        <div class="header-right">
+
+            <div class="notify">
+                <div class="bell" id="notifyBtn">
+                    <i class="fa-solid fa-bell"></i>
+                    <span class="dot"></span>
+                </div>
+                <div class="notify-panel" id="notifyMenu">
+                    <div class="notify-item">
+                        <div class="notify-item-left">
+                            <div class="avatar"><i class="fa-solid fa-user"></i></div>
+                            <span class="notify-name">Admin</span>
+                        </div>
+                        <div class="notify-msg-skeleton"></div>
+                    </div>
+                    <div class="notify-item">
+                        <div class="notify-item-left">
+                            <div class="avatar"><i class="fa-solid fa-user"></i></div>
+                            <span class="notify-name">John K.</span>
+                        </div>
+                        <div class="notify-msg-skeleton"></div>
+                    </div>
+                    <div class="notify-item">
+                        <div class="notify-item-left">
+                            <div class="avatar"><i class="fa-solid fa-user"></i></div>
+                            <span class="notify-name">Ann S.</span>
+                        </div>
+                        <div class="notify-msg-skeleton"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="profile">
+                <div class="profile-btn">
+                    <i class="fa-solid fa-user"></i>
+                    <span>James Bond</span>
+                </div>
+                <div class="profile-menu">
+                    <p>Profile</p>
+                    <p>Log out</p>
+                </div>
+            </div>
+
+        </div>
+    </header>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="layout">
+        <aside class="sidebar">
+            <nav>
+                <a href="./dashboard.html">Dashboard</a>
+                <a href="./index.html" class="active">Students</a>
+                <a href="./tasks.html">Tasks</a>
+            </nav>
+        </aside>
+
+        <div class="content">
+            <main>
+                <div class="top-bar">
+                    <h1>Students</h1>
+                    <button id="addBtn">
+                        <i class="fa-solid fa-plus"></i>
+                    </button>
+                </div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Group</th>
+                            <th>Name</th>
+                            <th>Gender</th>
+                            <th>Birthday</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                        <tr>
+                            <td>KN-21</td>
+                            <td>John Smith</td>
+                            <td>Male</td>
+                            <td>11.05.2004</td>
+                            <td data-active="true"></td>
+                        </tr>
+                        <tr>
+                            <td>KN-21</td>
+                            <td>Anna Johnson</td>
+                            <td>Female</td>
+                            <td>03.09.2003</td>
+                            <td data-active="false"></td>
+                        </tr>
+                        <tr>
+                            <td>KN-22</td>
+                            <td>Mike Davis</td>
+                            <td>Male</td>
+                            <td>22.01.2005</td>
+                            <td data-active="true"></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="slider" id="slider"></div>
+            </main>
+        </div>
+    </div>
+
+    <!-- DELETE MODAL -->
+    <div class="modal" id="deleteModal">
+        <div class="modal-content">
+            <h2>Warning</h2>
+            <p id="deleteText"></p>
+            <div class="modal-buttons">
+                <button id="closeDeleteBtn">Cancel</button>
+                <button id="confirmDeleteBtn">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ADD / EDIT MODAL -->
+    <div class="modal" id="formModal">
+        <div class="form-modal-content">
+
+            <div class="form-modal-header">
+                <h2 id="formTitle">Add student</h2>
+                <button class="form-close-x" id="cancelFormBtn">&#x2715;</button>
+            </div>
+
+            <hr class="form-divider">
+
+            <input type="hidden" id="studentId" value="">
+
+            <div class="form-modal-body">
+
+                <div class="form-row">
+                    <label class="form-label" for="fieldGroup">Group</label>
+                    <div class="form-field-wrap">
+                        <select id="fieldGroup">
+                            <option value="">Select Group</option>
+                            <option value="kn-21">KN-21</option>
+                            <option value="kn-22">KN-22</option>
+                            <option value="kn-23">KN-23</option>
+                            <option value="kn-24">KN-24</option>
+                            <option value="kn-31">KN-31</option>
+                        </select>
+                        <span class="field-error" id="errGroup"></span>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <label class="form-label" for="fieldFirst">First name</label>
+                    <div class="form-field-wrap">
+                        <input type="text" id="fieldFirst">
+                        <span class="field-error" id="errFirst"></span>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <label class="form-label" for="fieldLast">Last name</label>
+                    <div class="form-field-wrap">
+                        <input type="text" id="fieldLast">
+                        <span class="field-error" id="errLast"></span>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <label class="form-label" for="fieldGender">Gender</label>
+                    <div class="form-field-wrap">
+                        <select id="fieldGender">
+                            <option value="">Select Gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                        <span class="field-error" id="errGender"></span>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <label class="form-label" for="fieldBirth">Birthday</label>
+                    <div class="form-field-wrap">
+                        <input type="date" id="fieldBirth">
+                        <span class="field-error" id="errBirth"></span>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <label class="form-label" for="fieldActive">Status</label>
+                    <div class="form-field-wrap">
+                        <select id="fieldActive">
+                            <option value="">Select Status</option>
+                            <option value="true">Active</option>
+                            <option value="false">Inactive</option>
+                        </select>
+                        <span class="field-error" id="errActive"></span>
+                    </div>
+                </div>
+
+            </div>
+
+            <hr class="form-divider">
+
+            <div class="form-modal-footer">
+                <button class="btn-cancel" id="cancelFormBtn2">Cancel</button>
+                <button class="btn-create" id="saveFormBtn">Create</button>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        let students = [];
+        let deleteIndex = null;
+
+        const pageSize = 5;
+        let currentPage = 1;
+        let idCounter = 0;
+    </script>
+    <script src="./js/script.js"></script>
+
+    <script>
+        if ("serviceWorker" in navigator) 
+        {
+            window.addEventListener("load", () => 
+            {
+                navigator.serviceWorker.register("./sw.js")
+                    .then(reg => console.log("SW registered:", reg.scope))
+                    .catch(err => console.error("SW error:", err));
+            });
+        }
+    </script>
+
+</body>
+</html>
